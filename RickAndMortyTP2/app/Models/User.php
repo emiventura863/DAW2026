@@ -46,4 +46,10 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // Un usuario puede tener muchas listas personalizadas
+    public function customLists()
+    {
+        return $this->hasMany(CustomList::class, 'user_id'); // Le estamos diciendo a Eloquent que un usuario puede tener muchas listas y que la columna que establece esa relación es user_id
+    }
 }
