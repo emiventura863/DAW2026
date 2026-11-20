@@ -17,6 +17,36 @@
 
     <h2>Personajes que aparecen en este episodio</h2>
 
+
+    @auth
+    <h2>Agregar a una lista personalizada</h2>
+
+    @forelse ($listas as $lista)
+    <form action="{{ route('custom_lists.episodes.store', $lista->id) }}"
+        method="POST">
+
+        @csrf
+
+        <input type="hidden" name="episode_id"
+            value="{{ $episode->id }}">
+
+        <button type="submit">
+            Agregar a {{ $lista->name }}
+        </button>
+
+    </form>
+    @empty
+    <p>Todavía no tenés listas personalizadas.</p>
+
+    <a href="{{ route('custom_lists.index') }}">
+        Crear una lista
+    </a>
+    @endforelse
+    @endauth
+
+    <hr>
+
+
     <!-- // Itera sobre cada personaje asociado al episodio y muestra su información. permite mostrar un mensaje si no hay personajes asociados al episodio -->
     @forelse ($episode->characters as $character)
     <div>

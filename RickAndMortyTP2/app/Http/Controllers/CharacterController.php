@@ -57,7 +57,10 @@ class CharacterController extends Controller
             /** @var \App\Models\User $usuario */
             $usuario = Auth::user();
 
-            $listas = $usuario->customLists()->get();
+            // Obtiene únicamente las listas de personajes del usuario
+            $listas = $usuario->customLists()
+                ->where('type', 'characters')
+                ->get();
         } else {
             $listas = collect();
         }

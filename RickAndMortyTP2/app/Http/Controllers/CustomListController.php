@@ -25,6 +25,7 @@ class CustomListController extends Controller
         // Valida el nombre de la lista
         $datos = $request->validate([
             'name' => 'required|string|max:255',
+            'type' => 'required|in:characters,episodes'
         ]);
 
         // Guarda la lista asociada al usuario autenticado
@@ -53,7 +54,9 @@ class CustomListController extends Controller
             'character_id' => 'required|integer|exists:characters,id',
         ]);
 
-        $lista = $request->user()->customLists()->findOrFail($id);
+        $lista = $request->user()->customLists()
+            ->where('type', 'characters')
+            ->findOrFail($id);
 
         $lista->characters()->syncWithoutDetaching([
             $datos['character_id']
@@ -83,7 +86,9 @@ class CustomListController extends Controller
             'episode_id' => 'required|integer|exists:episodes,id',
         ]);
 
-        $lista = $request->user()->customLists()->findOrFail($id);
+        $lista = $request->user()->customLists()
+            ->where('type', 'episodes')
+            ->findOrFail($id);
 
         $lista->episodes()->syncWithoutDetaching([
             $datos['episode_id']

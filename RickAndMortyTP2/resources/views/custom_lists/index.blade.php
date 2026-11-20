@@ -33,6 +33,15 @@
             maxlength="255"
             required>
 
+        <!-- Selección del tipo de contenido de la lista -->
+        <label for="type">Tipo de lista:</label>
+
+        <select name="type" id="type" required>
+            <option value="">Seleccionar tipo</option>
+            <option value="characters">Personajes</option>
+            <option value="episodes">Episodios</option>
+        </select>
+
         <button type="submit">Crear lista</button>
     </form>
 

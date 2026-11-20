@@ -18,8 +18,9 @@
 
     <hr>
 
-    <h2>Personajes de la lista</h2>
+    @if ($lista->type === 'characters')
 
+    <h2>Personajes de la lista</h2>
 
     @forelse ($lista->characters as $character)
     <div>
@@ -31,7 +32,6 @@
 
         <form action="{{ route('custom_lists.characters.destroy', [$lista->id, $character->id]) }}"
             method="POST">
-
             @csrf
             @method('DELETE')
 
@@ -42,8 +42,11 @@
     <p>No hay personajes en esta lista.</p>
     @endforelse
 
+    @endif
 
     <hr>
+
+    @if ($lista->type === 'episodes')
 
     <h2>Episodios de la lista</h2>
 
@@ -52,10 +55,20 @@
         <a href="{{ url('/episodes/' . $episode->id) }}">
             {{ $episode->name }}
         </a>
+
+        <form action="{{ route('custom_lists.episodes.destroy', [$lista->id, $episode->id]) }}"
+            method="POST">
+            @csrf
+            @method('DELETE')
+
+            <button type="submit">Quitar episodio</button>
+        </form>
     </div>
     @empty
     <p>No hay episodios en esta lista.</p>
     @endforelse
+
+    @endif
 
 </body>
 

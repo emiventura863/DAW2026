@@ -10,10 +10,7 @@ class CustomList extends Model
     protected $table = 'custom_lists';
 
     // Campos que podemos asignar masivamente
-    protected $fillable = [
-        'user_id',
-        'name',
-    ];
+    protected $fillable = ['user_id', 'name', 'type'];
 
     // Cada lista pertenece a un usuario
     public function user()

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Episode;
+use Illuminate\Support\Facades\Auth;
 
 class EpisodeController extends Controller
 {
@@ -15,10 +16,27 @@ class EpisodeController extends Controller
     }
 
     // mostrar un recurso específico de la tabla episodes por su ID
-    public function show($id)
+
+    // Muestra el detalle de un episodio
+    public function show(int $id)
     {
         $episode = Episode::with('characters')->findOrFail($id);
 
-        return view('episodes.show', compact('episode'));
+        // Obtiene las listas si el usuario inició sesión
+        if (Auth::check()) {
+
+        // Indica al editor que $usuario es una instancia del modelo User
+            /** @var \App\Models\User $usuario */
+            $usuario = Auth::user();
+
+            // Obtiene únicamente las listas de episodios del usuario
+            $listas = $usuario->customLists()
+                ->where('type', 'episodes')
+                ->get();
+        } else {
+            $listas = collect();
+        }
+
+        return view('episodes.show', compact('episode', 'listas'));
     }
 }
