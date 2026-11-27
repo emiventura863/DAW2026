@@ -1,52 +1,72 @@
-<!DOCTYPE html>
-<html lang="es">
+@extends('layouts.app')
 
-<head>
-    <meta charset="UTF-8">
-    <title>Registro - Rick and Morty</title>
-</head>
+@section('title', 'Registrarse - Rick & Morty Explorer')
 
-<body>
+@section('content')
+    <div class="row justify-content-center py-4">
+        <div class="col-md-6 col-lg-5">
+            <div class="rm-panel p-4 p-md-5 shadow">
+                <div class="text-center mb-4">
+                    <span class="rm-logo-badge mb-2">C-137</span>
+                    <h1 class="h3 fw-bold rm-brand-font text-white mb-1">Crear cuenta</h1>
+                    <p class="text-secondary small mb-0">Registrate para armar tus listas de personajes y episodios</p>
+                </div>
 
-    <h1>Registrarse</h1>
+                <form action="{{ url('/register') }}" method="POST">
+                    @csrf
 
-    <!-- // envia datos al servidor mediante el metodo POST a la ruta /register -->
-    <form action="{{ url('/register') }}" method="POST">
-        <!-- // token de seguridad para proteger contra solicitudes falsificadas (CSRF) -->
-        @csrf
+                    <div class="mb-3">
+                        <label for="name" class="form-label small fw-semibold">Nombre</label>
+                        <input type="text"
+                            id="name"
+                            name="name"
+                            class="form-control rm-input"
+                            placeholder="Morty Smith"
+                            value="{{ old('name') }}"
+                            required>
+                    </div>
 
-        <label>Nombre:</label>
-        <input type="text" name="name" value="{{ old('name') }}" required>
+                    <div class="mb-3">
+                        <label for="email" class="form-label small fw-semibold">Correo electrónico</label>
+                        <input type="email"
+                            id="email"
+                            name="email"
+                            class="form-control rm-input"
+                            placeholder="morty@earth.com"
+                            value="{{ old('email') }}"
+                            required>
+                    </div>
 
-        <br><br>
+                    <div class="mb-3">
+                        <label for="password" class="form-label small fw-semibold">Contraseña (mínimo 8 caracteres)</label>
+                        <input type="password"
+                            id="password"
+                            name="password"
+                            class="form-control rm-input"
+                            placeholder="••••••••"
+                            required>
+                    </div>
 
-        <label>Correo electrónico:</label>
-        <input type="email" name="email" value="{{ old('email') }}" required>
+                    <div class="mb-4">
+                        <label for="password_confirmation" class="form-label small fw-semibold">Confirmar contraseña</label>
+                        <input type="password"
+                            id="password_confirmation"
+                            name="password_confirmation"
+                            class="form-control rm-input"
+                            placeholder="••••••••"
+                            required>
+                    </div>
 
-        <br><br>
+                    <button type="submit" class="btn btn-portal w-100 py-2 rounded-3 mb-3">
+                        <i class="bi bi-person-plus-fill me-1"></i>Registrarse
+                    </button>
+                </form>
 
-        <label>Contraseña:</label>
-        <input type="password" name="password" required>
-
-        <br><br>
-
-        <label>Confirmar contraseña:</label>
-        <input type="password" name="password_confirmation" required>
-
-        <br><br>
-
-        <button type="submit">Registrarse</button>
-    </form>
-
-    <!-- // comprueba si hay errores de validación y los muestra en una lista -->
-    @if ($errors->any())
-    <ul>
-        @foreach ($errors->all() as $error)
-        <li>{{ $error }}</li>
-        @endforeach
-    </ul>
-    @endif
-
-</body>
-
-</html>
+                <p class="text-center text-secondary small mb-0">
+                    ¿Ya tenés cuenta?
+                    <a href="{{ url('/login') }}" class="rm-link fw-semibold">Iniciá sesión</a>
+                </p>
+            </div>
+        </div>
+    </div>
+@endsection
