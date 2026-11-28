@@ -9,7 +9,9 @@ class Character extends Model
     protected $table = 'characters';
 
     public $timestamps = false; // indica a laravel que no gestione automaticamente los campos created_at y updated_at, tp1 no tiene esos campos
+    public $incrementing = false;
 
+    protected $guarded = [];
     public function episodes()
     {
         // define la relación de muchos a muchos entre Character y Episode, indicando que un personaje puede aparecer en muchos episodios y un episodio puede tener muchos personajes
