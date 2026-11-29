@@ -9,6 +9,9 @@ class Location extends Model
     protected $table = 'locations';
 
     public $timestamps = false;
+    public $incrementing = false;
+
+    protected $guarded = [];
 
 
     public function characters()
