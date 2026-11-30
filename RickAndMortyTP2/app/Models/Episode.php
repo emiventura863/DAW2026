@@ -9,9 +9,7 @@ class Episode extends Model
     protected $table = 'episodes'; // indica el nombre de la tabla en la base de datos que este modelo representa
 
     public $timestamps = false; // evita que Eloquent intente actualizar automáticamente las columnas created_at y updated_at, que no utilizampos en tp1
-    public $incrementing = false;
 
-    protected $guarded = [];
     public function characters()
 
     {
